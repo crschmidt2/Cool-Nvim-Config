@@ -5,6 +5,14 @@ return {
         "stevearc/conform.nvim",
         event = { "BufReadPre", "BufNewFile" },
         cmd = { "ConformInfo" },
+        keys = {
+            {
+                '<leader>f',
+                function() require('conform').format { async = true, lsp_format = 'fallback' } end,
+                mode = { 'n', 'v' },
+                desc = 'Format buffer',
+            },
+        },
         opts = function()
             local prettier_bin = utils.get_mason_bin_file_path("prettier")
 
@@ -17,6 +25,7 @@ return {
                     htmlangular = { "prettier_angular" },
                     css = { "prettier" },
                     scss = { "prettier" },
+                    json = { "prettier" },
                 },
                 formatters = {
                     prettier = {
