@@ -110,3 +110,9 @@ end, { desc = "Place semicolon at end of line" })
 vim.keymap.set({ 'n', 'i' }, '<A-,>', function()
     utils.place_at_end_of_line(',')
 end, { desc = "Place comma at end of line" })
+
+--WORD WRAP
+vim.keymap.set('', '<leader>wr', function()
+    local wrap = vim.opt.wrap:get()
+    vim.opt.wrap = not wrap
+end)
